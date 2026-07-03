@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="theme-color" content="#06040A">
+<title>Alkemikal Munks — EPK</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --obsidian: #06040A;
+  --gold: #C9A84C;
+  --gold-pale: #C8AF72;
+  --gold-dim: #7A6230;
+  --mist: #8A7E9A;
+  --white: #DDD5C8;
+  --body-text: #C8C0B4;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--obsidian);
+  color: var(--body-text);
+  font-family: 'Cormorant Garamond', serif;
+  overflow-x: hidden;
+}
+
+/* ── SPACE CANVAS ── */
+#space-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%; height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+#content { position: relative; z-index: 10; }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 48px 20px 60px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-bg-img {
+  position: absolute;
+  inset: 0;
+  background: url('epk_images/hero_bg.jpg') center center / cover no-repeat;
+  opacity: 0.72;
+  z-index: 0;
+}
+
+.hero-bg-veil {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, rgba(6,4,10,0.25) 0%, rgba(6,4,10,0.80) 65%, rgba(6,4,10,0.97) 100%);
+  z-index: 1;
+}
+
+.hero > *:not(.hero-bg-img):not(.hero-bg-veil) { position: relative; z-index: 2; }
+
+.hero-eyebrow {
+  font-family: 'Cinzel', serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.35em;
+  color: var(--gold-dim);
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+
+.hero-title {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(2.8rem, 14vw, 5.5rem);
+  font-weight: 900;
+  color: var(--white);
+  line-height: 1.05;
+  text-shadow: 0 0 40px rgba(201,168,76,0.3);
+  margin-bottom: 6px;
+}
+
+.hero-title span {
+  display: block;
+  background: linear-gradient(135deg, #7A5C18 0%, #9A7228 40%, #6B4E14 70%, #896422 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-sub {
+  font-size: 1rem;
+  font-style: italic;
+  color: var(--mist);
+  line-height: 1.7;
+  margin: 20px auto 32px;
+  max-width: 340px;
+}
+
+.btn-book {
+  display: inline-block;
+  padding: 13px 32px;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font-family: 'Cinzel', serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-decoration: none;
+  text-transform: uppercase;
+  background: rgba(201,168,76,0.05);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.scroll-hint {
+  margin-top: 36px;
+  font-family: 'Cinzel', serif;
+  font-size: 0.55rem;
+  letter-spacing: 0.3em;
+  color: rgba(201,168,76,0.35);
+  text-transform: uppercase;
+  animation: fadeOsc 3s ease-in-out infinite;
+}
+
+@keyframes fadeOsc { 0%,100%{opacity:0.3} 50%{opacity:0.7} }
+
+/* ── SECTIONS ── */
+.section {
+  padding: 60px 16px;
+  position: relative;
+}
+
+.panel {
+  background: rgba(6,4,10,0.82);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(201,168,76,0.14);
+  border-radius: 2px;
+  padding: 36px 22px;
+  position: relative;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.panel::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 8%; right: 8%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  opacity: 0.35;
+}
+
+.section-label {
+  font-family: 'Cinzel', serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.38em;
+  color: var(--gold-dim);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.section-title {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(1.2rem, 5.5vw, 1.8rem);
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.25;
+  margin-bottom: 28px;
+  text-shadow: 0 0 20px rgba(201,168,76,0.15);
+}
+
+/* ── DIVIDER ── */
+.sigil {
+  text-align: center;
+  padding: 4px 0 0;
+  color: var(--gold-dim);
+  font-size: 1rem;
+  opacity: 0.5;
+  animation: fadeOsc 4s ease-in-out infinite;
+}
+
+/* ── BIO ── */
+.bio-img {
+  margin-bottom: 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.bio-img img {
+  width: 100%;
+  max-height: 340px;
+  object-fit: cover;
+  object-position: top;
+  display: block;
+  filter: sepia(15%) contrast(1.08);
+}
+
+.bio-img::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 55%, rgba(6,4,10,0.85));
+  pointer-events: none;
+}
+
+.bio-text p {
+  font-size: 0.98rem;
+  line-height: 1.8;
+  color: var(--body-text);
+  margin-bottom: 14px;
+}
+
+.bio-text .lead {
+  font-size: 1.05rem;
+  font-style: italic;
+  color: var(--white);
+}
+
+.bio-detail {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 22px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(201,168,76,0.1);
+}
+
+.bio-detail-item .lbl {
+  font-family: 'Cinzel', serif;
+  font-size: 0.55rem;
+  letter-spacing: 0.28em;
+  color: var(--gold-dim);
+  text-transform: uppercase;
+  margin-bottom: 3px;
+}
+
+.bio-detail-item .val {
+  font-size: 0.9rem;
+  color: var(--gold-pale);
+}
+
+/* ── RELEASES ── */
+.releases-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.release-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  text-decoration: none;
+  border: 1px solid rgba(201,168,76,0.1);
+  background: rgba(0,0,0,0.3);
+  padding: 0;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color 0.3s;
+}
+
+.release-card:active { border-color: var(--gold-dim); }
+
+.release-card img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  flex-shrink: 0;
+  display: block;
+}
+
+.release-info { padding: 10px 14px 10px 0; }
+
+.release-title {
+  font-family: 'Cinzel', serif;
+  font-size: 0.85rem;
+  color: var(--white);
+  margin-bottom: 4px;
+}
+
+.release-sub {
+  font-size: 0.75rem;
+  color: var(--gold-dim);
+  font-style: italic;
+}
+
+.stream-arrow {
+  margin-left: auto;
+  padding-right: 14px;
+  color: var(--gold-dim);
+  font-size: 1.1rem;
+}
+
+/* ── MANIFESTO ── */
+.manifesto-quote {
+  font-size: 1rem;
+  font-style: italic;
+  line-height: 1.75;
+  color: var(--gold-pale);
+  border-left: 2px solid var(--gold-dim);
+  padding-left: 18px;
+  margin-bottom: 32px;
+}
+
+.pillars { display: flex; flex-direction: column; gap: 18px; }
+
+.pillar {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 16px;
+  border: 1px solid rgba(201,168,76,0.07);
+}
+
+.pillar-icon {
+  font-size: 1.4rem;
+  color: var(--gold);
+  flex-shrink: 0;
+  margin-top: 2px;
+  filter: drop-shadow(0 0 6px rgba(201,168,76,0.4));
+}
+
+.pillar h3 {
+  font-family: 'Cinzel', serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  color: var(--white);
+  margin-bottom: 6px;
+}
+
+.pillar p {
+  font-size: 0.88rem;
+  line-height: 1.65;
+  color: var(--mist);
+}
+
+/* ── GALLERY ── */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.gallery-grid img {
+  width: 100%;
+  height: 130px;
+  object-fit: cover;
+  display: block;
+  filter: sepia(10%) contrast(1.05);
+}
+
+.gallery-grid img.wide { grid-column: span 2; height: 160px; }
+
+/* ── VIDEOS ── */
+.video-block { margin-bottom: 28px; }
+.video-block:last-child { margin-bottom: 0; }
+
+.video-label {
+  font-family: 'Cinzel', serif;
+  font-size: 0.55rem;
+  letter-spacing: 0.35em;
+  color: var(--gold-dim);
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.video-title {
+  font-family: 'Cinzel', serif;
+  font-size: 0.95rem;
+  color: var(--white);
+  margin-bottom: 3px;
+  line-height: 1.3;
+}
+
+.video-subtitle {
+  font-size: 0.8rem;
+  color: var(--mist);
+  font-style: italic;
+  margin-bottom: 10px;
+}
+
+.video-thumb {
+  position: relative;
+  display: block;
+  text-decoration: none;
+  overflow: hidden;
+  border: 1px solid rgba(201,168,76,0.1);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.video-thumb img {
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  display: block;
+}
+
+.play-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,0.3);
+}
+
+.play-overlay svg {
+  width: 44px; height: 44px;
+  fill: var(--gold);
+  filter: drop-shadow(0 0 10px rgba(201,168,76,0.7));
+}
+
+.yt-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 8px;
+  font-family: 'Cinzel', serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  color: var(--gold-dim);
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.yt-link svg { width: 14px; height: 14px; fill: currentColor; }
+
+/* ── PLATFORMS ── */
+.platforms-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.platform-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 14px;
+  border: 1px solid rgba(201,168,76,0.1);
+  text-decoration: none;
+  color: var(--mist);
+  font-family: 'Cinzel', serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  background: rgba(0,0,0,0.25);
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color 0.25s;
+}
+
+.platform-link:active { border-color: var(--gold-dim); color: var(--gold-pale); }
+
+.platform-link svg {
+  width: 22px; height: 22px;
+  fill: var(--gold-dim);
+  flex-shrink: 0;
+}
+
+/* ── AFRIKABURN ── */
+.collective-badge {
+  display: inline-block;
+  border: 1px solid rgba(201,168,76,0.22);
+  padding: 7px 20px;
+  font-family: 'Cinzel', serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.18em;
+  color: var(--gold-pale);
+  margin-bottom: 18px;
+}
+
+.ab-desc {
+  font-size: 0.95rem;
+  font-style: italic;
+  line-height: 1.75;
+  color: var(--mist);
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+/* ── LABEL ── */
+.label-badge {
+  display: inline-block;
+  border: 1px solid var(--gold-dim);
+  padding: 10px 28px;
+  font-family: 'Cinzel', serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  color: var(--gold-pale);
+  text-transform: uppercase;
+}
+
+/* ── CONTACT ── */
+.contact-email {
+  display: block;
+  font-family: 'Cinzel', serif;
+  font-size: clamp(0.85rem, 4vw, 1.15rem);
+  color: var(--gold);
+  text-decoration: none;
+  letter-spacing: 0.06em;
+  margin: 16px 0 8px;
+}
+
+.contact-phone {
+  display: block;
+  font-family: 'Cinzel', serif;
+  font-size: clamp(1rem, 5vw, 1.3rem);
+  color: var(--gold-pale);
+  text-decoration: none;
+  letter-spacing: 0.06em;
+  margin-bottom: 12px;
+}
+
+.contact-note {
+  font-size: 0.88rem;
+  font-style: italic;
+  color: var(--mist);
+}
+
+.btn-call {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+  padding: 14px 28px;
+  background: rgba(201,168,76,0.08);
+  border: 1px solid var(--gold-dim);
+  color: var(--gold);
+  font-family: 'Cinzel', serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn-call svg { width: 16px; height: 16px; fill: currentColor; }
+
+/* ── FOOTER ── */
+footer {
+  text-align: center;
+  padding: 32px 20px 48px;
+  font-family: 'Cinzel', serif;
+  font-size: 0.55rem;
+  letter-spacing: 0.22em;
+  color: var(--gold-dim);
+  border-top: 1px solid rgba(201,168,76,0.07);
+}
+
+/* ── CENTER HELPER ── */
+.center { text-align: center; display: flex; flex-direction: column; align-items: center; }
+
+/* ── FADE IN ── */
+.fade-up {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.fade-up.visible { opacity: 1; transform: translateY(0); }
+
+/* ── HELIX CANVAS (mobile-lite) ── */
+#helix-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%; height: 100%;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.55;
+}
+</style>
+</head>
+<body>
+
+<canvas id="space-canvas"></canvas>
+<canvas id="helix-canvas"></canvas>
+
+<div id="content">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-img"></div>
+  <div class="hero-bg-veil"></div>
+  <p class="hero-eyebrow">Electronic Press Kit</p>
+  <h1 class="hero-title">Alkemikal<br><span>Munks</span></h1>
+  <p class="hero-sub">An Alkemist of Sonic Fables, guiding wanderers of the dancefloor into realms of physical vibration.</p>
+  <a href="mailto:Munks@Newleap.co.za" class="btn-book">Book a Ritual</a>
+  <p class="scroll-hint">↓ &nbsp; Descend &nbsp; ↓</p>
+</section>
+
+<!-- BIO -->
+<div class="section fade-up">
+  <div class="panel">
+    <p class="section-label">The Alkemist</p>
+    <h2 class="section-title">Myth Made Sound</h2>
+    <div class="bio-img">
+      <img src="epk_images/artist_photo.jpg" alt="Alkemikal Munks">
+    </div>
+    <div class="bio-text">
+      <p class="lead">Where the sacred meets the dancefloor — Alkemikal Munks weaves live piano, orchestral architecture, and mythic storytelling into singular sonic alchemy.</p>
+      <p>Not a DJ. Not a producer. A <em>Fabulist</em> — a craftsman who transforms the four-to-the-floor into a rite of passage. Each set descends into ancient, uncharted realms where the body becomes the temple.</p>
+      <div class="bio-detail">
+        <div class="bio-detail-item"><div class="lbl">Genre</div><div class="val">Fable Techno</div></div>
+        <div class="bio-detail-item"><div class="lbl">Label</div><div class="val">Imprint_On_Me</div></div>
+        <div class="bio-detail-item"><div class="lbl">Signature</div><div class="val">Live Piano</div></div>
+        <div class="bio-detail-item"><div class="lbl">Essence</div><div class="val">Mythic Story</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sigil">✦</div>
+
+<!-- RELEASES -->
+<div class="section fade-up">
+  <div class="panel">
+    <p class="section-label">Imprint_On_Me Presents</p>
+    <h2 class="section-title">The Fable Chronicles</h2>
+    <div class="releases-grid">
+      <a class="release-card" href="https://www.beatport.com/artist/alkemikal-munks/1121888" target="_blank">
+        <img src="epk_images/release_fables.jpg" alt="Fables Vol 1">
+        <div class="release-info">
+          <div class="release-title">Fables</div>
+          <div class="release-sub">Vol. 1</div>
+        </div>
+        <span class="stream-arrow">›</span>
+      </a>
+      <a class="release-card" href="https://www.beatport.com/artist/alkemikal-munks/1121888" target="_blank">
+        <img src="epk_images/release_ravens.jpg" alt="Ravens to Warriors Vol 2">
+        <div class="release-info">
+          <div class="release-title">Ravens to Warriors</div>
+          <div class="release-sub">Vol. 2</div>
+        </div>
+        <span class="stream-arrow">›</span>
+      </a>
+      <a class="release-card" href="https://www.beatport.com/artist/alkemikal-munks/1121888" target="_blank">
+        <img src="epk_images/release_stone.jpg" alt="Philosopher's Stone Vol 3">
+        <div class="release-info">
+          <div class="release-title">Philosopher's Stone</div>
+          <div class="release-sub">Vol. 3 — Latest</div>
+        </div>
+        <span class="stream-arrow">›</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<div class="sigil">✦</div>
+
+<!-- MANIFESTO -->
+<div class="section fade-up">
+  <div class="panel">
+    <p class="section-label">Sonic Philosophy</p>
+    <h2 class="section-title">The Fable Techno Frontier</h2>
+    <blockquote class="manifesto-quote">
+      An Alkemist of Sonic Fables — guiding wanderers of the dancefloor into realms of physical vibration with orchestra, live piano, and storytelling.
+    </blockquote>
+    <div class="pillars">
+      <div class="pillar">
+        <span class="pillar-icon">♜</span>
+        <div>
+          <h3>Live Piano</h3>
+          <p>Classical virtuosity channelled through the pulse of the underground.</p>
+        </div>
+      </div>
+      <div class="pillar">
+        <span class="pillar-icon">◎</span>
+        <div>
+          <h3>Orchestral World</h3>
+          <p>Cinematic textures that transform the dancefloor into a grand theatre.</p>
+        </div>
+      </div>
+      <div class="pillar">
+        <span class="pillar-icon">⟁</span>
+        <div>
+          <h3>Mythic Story</h3>
+          <p>Every set is a fable — a journey through shadow and revelation.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sigil">✦</div>
+
+<!-- GALLERY -->
+<div class="section fade-up">
+  <div class="panel" style="padding:28px 16px;">
+    <p class="section-label">Press Gallery</p>
+    <h2 class="section-title">Through the Veil</h2>
+    <div class="gallery-grid">
+      <img src="epk_images/portrait.jpg" alt="Portrait">
+      <img class="wide" src="epk_images/intimate_show.jpg" alt="Intimate Show">
+      <img src="epk_images/candle_ritual.jpg" alt="Candle Ritual">
+      <img src="epk_images/venue.jpg" alt="Venue">
+      <img src="epk_images/light_trails.jpg" alt="Light Trails">
+    </div>
+  </div>
+</div>
+
+<div class="sigil">✦</div>
+
+<!-- VIDEOS -->
+<div class="section fade-up">
+  <div class="panel">
+    <p class="section-label">Visual Transmissions</p>
+    <h2 class="section-title">Productions</h2>
+
+    <div class="video-block">
+      <div class="video-label">Featured Production</div>
+      <div class="video-title">Atlantean Gypsy and the Circus Priest</div>
+      <div class="video-subtitle">Music Video</div>
+      <a class="video-thumb" href="https://youtu.be/DM8HBBTMC-8" target="_blank">
+        <img src="epk_images/thumb_atlantean.jpg" alt="Atlantean Gypsy thumbnail">
+        <div class="play-overlay"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+      </a>
+      <a class="yt-link" href="https://youtu.be/DM8HBBTMC-8" target="_blank">
+        <svg viewBox="0 0 24 24"><path d="M23.495 6.205a3.007 3.007 0 0 0-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 0 0 .527 6.205a31.247 31.247 0 0 0-.522 5.805 31.247 31.247 0 0 0 .522 5.783 3.007 3.007 0 0 0 2.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 0 0 2.088-2.088 31.247 31.247 0 0 0 .5-5.783 31.247 31.247 0 0 0-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg>
+        Watch on YouTube
+      </a>
+    </div>
+
+    <div class="video-block">
+      <div class="video-label">Visual Trailer</div>
+      <div class="video-title">Lore of Thoth</div>
+      <div class="video-subtitle">Alchemical Journey</div>
+      <a class="video-thumb" href="https://youtu.be/GrWt4Ss-kNc" target="_blank">
+        <img src="epk_images/thumb_lore.jpg" alt="Lore of Thoth thumbnail">
+        <div class="play-overlay"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+      </a>
+      <a class="yt-link" href="https://youtu.be/GrWt4Ss-kNc" target="_blank">
+        <svg viewBox="0 0 24 24"><path d="M23.495 6.205a3.007 3.007 0 0 0-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 0 0 .527 6.205a31.247 31.247 0 0 0-.522 5.805 31.247 31.247 0 0 0 .522 5.783 3.007 3.007 0 0 0 2.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 0 0 2.088-2.088 31.247 31.247 0 0 0 .5-5.783 31.247 31.247 0 0 0-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg>
+        Watch on YouTube
+      </a>
+    </div>
+  </div>
+</div>
+
+<div class="sigil">✦</div>
+
+<!-- AFRIKABURN -->
+<div class="section fade-up">
+  <div class="panel center">
+    <p class="section-label">Collective</p>
+    <h2 class="section-title">Afrikaburn — 8th Day of Creation</h2>
+    <div class="collective-badge">🔥 Part of the Afrikaburn Collective</div>
+    <p class="ab-desc">A sonic ceremony under the open sky — where the veil between worlds grows thin and the music becomes ritual.</p>
+    <a class="video-thumb" href="https://youtu.be/F6Xmc69LAQ8" target="_blank" style="max-width:400px;width:100%;">
+      <img src="epk_images/thumb_afrikaburn.jpg" alt="Afrikaburn thumbnail">
+      <div class="play-overlay"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+    </a>
+    <a class="yt-link" href="https://youtu.be/F6Xmc69LAQ8" target="_blank" style="margin-top:10px;">
+      <svg viewBox="0 0 24 24"><path d="M23.495 6.205a3.007 3.007 0 0 0-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 0 0 .527 6.205a31.247 31.247 0 0 0-.522 5.805 31.247 31.247 0 0 0 .522 5.783 3.007 3.007 0 0 0 2.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 0 0 2.088-2.088 31.247 31.247 0 0 0 .5-5.783 31.247 31.247 0 0 0-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg>
+      Watch on YouTube
+    </a>
+  </div>
+</div>
+
+<div class="sigil">✦</div>
+
+<!-- LABEL -->
+<div class="section fade-up">
+  <div class="panel center" style="padding:32px 20px;">
+    <div class="label-badge">Imprint_On_Me Records</div>
+    <p style="margin-top:12px;font-style:italic;color:var(--mist);font-size:0.88rem;">Home Label</p>
+  </div>
+</div>
+
+<div class="sigil">✦</div>
+
+<!-- PLATFORMS -->
+<div class="section fade-up">
+  <div class="panel">
+    <p class="section-label">Follow the Ritual</p>
+    <h2 class="section-title">Find the Music</h2>
+    <div class="platforms-grid">
+      <a class="platform-link" href="https://www.instagram.com/alkemikal_munks?igsh=MWw4Z3c4c3dvemc5ZQ%3D%3D" target="_blank">
+        <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        Instagram
+      </a>
+      <a class="platform-link" href="https://www.youtube.com/@AlkemikalMunks" target="_blank">
+        <svg viewBox="0 0 24 24"><path d="M23.495 6.205a3.007 3.007 0 0 0-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 0 0 .527 6.205a31.247 31.247 0 0 0-.522 5.805 31.247 31.247 0 0 0 .522 5.783 3.007 3.007 0 0 0 2.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 0 0 2.088-2.088 31.247 31.247 0 0 0 .5-5.783 31.247 31.247 0 0 0-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg>
+        YouTube
+      </a>
+      <a class="platform-link" href="https://open.spotify.com/artist/2S8mD62M4Adozz42fN0PSx?si=hDIu9mFVRmidub_ouiAv7Q" target="_blank">
+        <svg viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+        Spotify
+      </a>
+      <a class="platform-link" href="https://www.beatport.com/artist/alkemikal-munks/1121888" target="_blank">
+        <svg viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm0 2c5.514 0 10 4.486 10 10s-4.486 10-10 10S2 17.514 2 12 6.486 2 12 2zm-1 4v5.268A3 3 0 1 0 13 14V6h-2zm0 10a1 1 0 1 1 2 0 1 1 0 0 1-2 0z"/></svg>
+        Beatport
+      </a>
+      <a class="platform-link" href="https://on.soundcloud.com/QcpV95ezJwQHBkvh95" target="_blank" style="grid-column:span 2;">
+        <svg viewBox="0 0 24 24"><path d="M1.175 12.225c-.017 0-.034.002-.05.006A.224.224 0 0 0 .95 12.4l-.65 3.6.65 3.55a.22.22 0 0 0 .175.175.22.22 0 0 0 .225-.175l.725-3.55-.725-3.6a.22.22 0 0 0-.175-.175zm2.175-.8c-.025 0-.05.003-.075.008a.25.25 0 0 0-.2.242l-.55 4.15.55 4.1a.25.25 0 0 0 .275.25.25.25 0 0 0 .225-.25l.625-4.1-.625-4.15a.25.25 0 0 0-.225-.25zm2.25-.625a.3.3 0 0 0-.3.3l-.5 4.75.5 4.675a.3.3 0 0 0 .6 0l.575-4.675-.575-4.75a.3.3 0 0 0-.3-.3zm2.275.2a.35.35 0 0 0-.35.35l-.45 4.55.45 4.5a.35.35 0 0 0 .7 0l.5-4.5-.5-4.55a.35.35 0 0 0-.35-.35zm2.3-.3a.4.4 0 0 0-.4.4l-.4 4.425.4 4.35a.4.4 0 0 0 .8 0l.45-4.35-.45-4.425a.4.4 0 0 0-.4-.4zm2.3.15a.45.45 0 0 0-.45.45l-.35 4.275.35 4.175a.45.45 0 0 0 .9 0l.4-4.175-.4-4.275a.45.45 0 0 0-.45-.45zm2.3-.325a.5.5 0 0 0-.5.5l-.3 4.1.3 4.0a.5.5 0 0 0 1 0l.35-4.0-.35-4.1a.5.5 0 0 0-.5-.5zm4.45-.45c-.1 0-.2.008-.3.025-1.2-3.225-4.3-5.525-7.95-5.525a8.275 8.275 0 0 0-3.025.575v12.45c0 .275.225.5.5.5h10.775a3.525 3.525 0 0 0 3.525-3.525 3.525 3.525 0 0 0-3.525-3.5z"/></svg>
+        SoundCloud
+      </a>
+    </div>
+  </div>
+</div>
+
+<div class="sigil">✦</div>
+
+<!-- CONTACT -->
+<div class="section fade-up">
+  <div class="panel center">
+    <p class="section-label">Summon the Alkemist</p>
+    <h2 class="section-title">Booking &amp; Inquiries</h2>
+    <a href="mailto:Munks@Newleap.co.za" class="contact-email">Munks@Newleap.co.za</a>
+    <a href="tel:+27725283366" class="contact-phone">+27 72 528 3366</a>
+    <p class="contact-note">For bookings, press, and collaborative rituals</p>
+    <a href="tel:+27725283366" class="btn-call">
+      <svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.053 15.053 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/></svg>
+      Call to Book
+    </a>
+  </div>
+</div>
+
+<footer>
+  © 2025 Alkemikal Munks &nbsp;·&nbsp; Imprint_On_Me Records &nbsp;·&nbsp; All Rights Reserved
+</footer>
+
+</div><!-- end #content -->
+
+<script>
+// ── SPACE BACKGROUND ──
+(function(){
+  const c = document.getElementById('space-canvas');
+  const ctx = c.getContext('2d');
+  let W, H, stars = [];
+
+  function resize(){
+    W = c.width = window.innerWidth;
+    H = c.height = window.innerHeight;
+  }
+
+  function init(){
+    stars = [];
+    const n = Math.floor(W * H / 1800);
+    for(let i=0;i<n;i++){
+      stars.push({
+        x: Math.random()*W, y: Math.random()*H,
+        r: Math.random()*1.2+0.2,
+        a: Math.random(),
+        ph: Math.random()*Math.PI*2,
+        sp: Math.random()*0.002+0.001
+      });
+    }
+  }
+
+  let t=0;
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    const bg = ctx.createRadialGradient(W/2,H/2,0,W/2,H/2,Math.max(W,H));
+    bg.addColorStop(0,'#0A0718');
+    bg.addColorStop(0.6,'#06040A');
+    bg.addColorStop(1,'#030208');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0,0,W,H);
+
+    // Nebula hints
+    [[W*0.2,H*0.3,220,0.04],[W*0.8,H*0.6,260,0.03],[W*0.5,H*0.8,30,0.025]].forEach(([nx,ny,hue,a])=>{
+      const g = ctx.createRadialGradient(nx,ny,0,nx,ny,Math.min(W,H)*0.35);
+      g.addColorStop(0,`hsla(${hue},55%,35%,${a})`);
+      g.addColorStop(1,'transparent');
+      ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+    });
+
+    t+=0.008;
+    stars.forEach(s=>{
+      const alpha = s.a*(0.4+0.6*Math.sin(t*s.sp*80+s.ph));
+      ctx.beginPath();
+      ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+      ctx.fillStyle=`rgba(220,210,200,${alpha})`;
+      ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  }
+
+  window.addEventListener('resize',()=>{resize();init();});
+  resize(); init(); draw();
+})();
+
+// ── HELIX (lighter for mobile) ──
+(function(){
+  const c = document.getElementById('helix-canvas');
+  const ctx = c.getContext('2d');
+  let W, H;
+
+  function resize(){
+    W = c.width = window.innerWidth;
+    H = c.height = window.innerHeight;
+  }
+
+  function scroll(){
+    const docH = document.documentElement.scrollHeight - window.innerHeight;
+    return docH > 0 ? window.scrollY / docH : 0;
+  }
+
+  const LOOPS = 16, SEGS = 80, RADIUS = 28;
+
+  function node(x,y,sz,col,a){
+    ctx.save(); ctx.globalAlpha=a; ctx.translate(x,y);
+    ctx.beginPath();
+    ctx.moveTo(0,-sz); ctx.lineTo(sz*0.55,0);
+    ctx.lineTo(0,sz); ctx.lineTo(-sz*0.55,0);
+    ctx.closePath(); ctx.fillStyle=col; ctx.fill();
+    ctx.restore();
+  }
+
+  function frame(){
+    ctx.clearRect(0,0,W,H);
+    const sp = scroll();
+    const cx = W/2;
+    const total = SEGS*LOOPS;
+    const tLen = H*14;
+    const offset = sp*(tLen-H);
+    const step = tLen/total;
+    const angleTotal = LOOPS*Math.PI*2;
+    const rungEvery = Math.floor(total/(LOOPS*7));
+
+    const sA=[], sB=[];
+    for(let i=0;i<total;i++){
+      const wy = i*step;
+      const sy = wy-offset;
+      if(sy<-80||sy>H+80){sA.push(null);sB.push(null);continue;}
+      const ang = (i/total)*angleTotal;
+      const depth = Math.cos(ang);
+      const ps = 0.6+0.4*((depth+1)/2);
+      const rx = RADIUS*ps*(W/380);
+      const bright = 0.25+0.75*((Math.sin(ang)+1)/2);
+      sA.push({x:cx+Math.sin(ang)*rx, y:sy, bright, ang});
+      sB.push({x:cx-Math.sin(ang)*rx, y:sy, bright:0.25+0.75*((-Math.sin(ang)+1)/2), ang});
+    }
+
+    // Rungs
+    for(let i=0;i<total;i+=rungEvery){
+      const a=sA[i], b=sB[i];
+      if(!a||!b) continue;
+      const hue=(Math.floor(i/rungEvery)%2===0)?200:270;
+      const br=(a.bright+b.bright)/2;
+      ctx.save(); ctx.globalAlpha=0.2*br;
+      const rg=ctx.createLinearGradient(a.x,a.y,b.x,b.y);
+      rg.addColorStop(0,`hsla(${hue},80%,70%,0.8)`);
+      rg.addColorStop(0.5,`hsla(45,80%,60%,1)`);
+      rg.addColorStop(1,`hsla(${hue},80%,70%,0.8)`);
+      ctx.strokeStyle=rg; ctx.lineWidth=1.2*br;
+      ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
+      ctx.restore();
+      node((a.x+b.x)/2,(a.y+b.y)/2,3*br,'rgba(210,175,60,1)',0.5*br);
+    }
+
+    // Strands
+    [[sB,'rgba(150,110,255,','rgba(90,170,255,'],[sA,'rgba(200,160,50,','rgba(180,180,240,']].forEach(([strand,cA,cB])=>{
+      for(let i=1;i<total;i++){
+        const p=strand[i], pv=strand[i-1];
+        if(!p||!pv) continue;
+        ctx.save();
+        ctx.globalAlpha=0.25+0.5*p.bright;
+        ctx.strokeStyle=cA+p.bright.toFixed(2)+')';
+        ctx.lineWidth=1+1.2*p.bright;
+        ctx.lineCap='round';
+        ctx.beginPath(); ctx.moveTo(pv.x,pv.y); ctx.lineTo(p.x,p.y); ctx.stroke();
+        ctx.restore();
+      }
+    });
+
+    // Strand nodes
+    const nEvery=Math.floor(rungEvery/2);
+    for(let i=0;i<total;i+=nEvery){
+      const a=sA[i]; if(!a) continue;
+      if(Math.abs(Math.sin(a.ang))>0.82){
+        const front=Math.sin(a.ang)>0;
+        node(a.x,a.y,4*a.bright,front?'rgba(200,165,55,1)':'rgba(130,90,240,1)',0.75*a.bright);
+        const b=sB[i]; if(b) node(b.x,b.y,4*b.bright,'rgba(130,90,240,1)',0.75*b.bright);
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+
+  window.addEventListener('resize',resize);
+  window.addEventListener('scroll',()=>{},{ passive:true });
+  resize(); frame();
+})();
+
+// ── SCROLL FADE IN ──
+(function(){
+  const els = document.querySelectorAll('.fade-up');
+  const io = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); }
+    });
+  },{threshold:0.1});
+  els.forEach(el=>io.observe(el));
+})();
+</script>
+
+</body>
+</html>
